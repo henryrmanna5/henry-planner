@@ -865,7 +865,7 @@ header h1 em {
 
 <script>
 // ── SUPABASE ──────────────────────────────────────────────────────────────────
-const SUPABASE_URL = 'https://ppogmnnmosfijrridjrp.supabase.co';
+const SUPABASE_URL = 'https://ppoqmnnmosfjjrridjrp.supabase.co';
 const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBwb3Ftbm5tb3NmampycmlkanJwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODM5ODY3MjIsImV4cCI6MjA5OTU2MjcyMn0.FVwOh2CtJP55Tq80vGV3zLs2f6iMZMsD0Jv1GqAZkD4';
 
 const sb = {
@@ -1079,74 +1079,52 @@ async function analyzeTask() {
       <div class="ai-card-body"><div class="loading-row"><div class="spinner"></div> Analyzing against your six principles and the Covey framework...</div></div>
     </div>`;
 
-  const principlesText = PRINCIPLES.map(p => `${p.name}: ${p.text}`).join('\n\n');
+  // Smart local analysis
+  const isUrgent = !!(consequence && /today|tomorrow|eod|boss|deadline|miss|fail|urgent|asap/i.test(consequence));
+  const isImportant = !!(role && /StanChart|Finance|Health|Development|Heidi/i.test(role));
 
-  const prompt = `You are a personal advisor to Henry, a CRE Finance Associate at Standard Chartered Bank in New York, actively working through Covey's 7 Habits of Highly Effective People. He has six personal principles. Help him triage and approach a task.
+  let quadrant;
+  if (isUrgent && isImportant) quadrant = 'Q1';
+  else if (!isUrgent && isImportant) quadrant = 'Q2';
+  else if (isUrgent && !isImportant) quadrant = 'Q3';
+  else quadrant = 'Q4';
 
-HENRY'S SIX PRINCIPLES:
-${principlesText}
+  const principleMap = {
+    'CRE Finance · StanChart': 'Significance & Growth',
+    'Partner · Heidi': 'Family & Community',
+    'Son & Brother': 'Family & Community',
+    'Musician': 'Beauty & Joy',
+    'Health & Wellbeing': 'Beauty & Joy',
+    'Personal Development': 'Significance & Growth',
+    'Friends & Social': 'Family & Community',
+    'Community & Civic': 'Family & Community',
+  };
+  const principle = principleMap[role] || 'Significance & Growth';
 
-COVEY'S TIME MANAGEMENT MATRIX:
-Q1: Urgent + Important (crises, deadlines — act now)
-Q2: Not Urgent + Important (planning, growth — schedule deliberately)
-Q3: Urgent + Not Important (others' requests — minimize)
-Q4: Not Urgent + Not Important (busywork — eliminate)
+  const writingReminder = writing === 'yes'
+    ? ' Since this involves writing: outline three points first, draft without stopping, then step away 10 minutes before reviewing.'
+    : '';
 
-HENRY'S KNOWN PATTERNS TO ADDRESS:
-- Scope creep: starts a task and follows adjacent things mid-task
-- Sends work before reviewing due to fear of being slow
-- Writing is slow because he thinks and edits simultaneously — needs to outline first, draft without stopping, then review
-- Fear of looking unqualified leads to grinding alone instead of asking questions
-- Needs to overcommunicate proactively, not wait until problems develop
-- Should define the destination (what done looks like) before starting any task
-- Tendency to second-guess and be indecisive — needs time limits on decisions
+  const watchOut = notPart
+    ? `Stay out of scope: "${notPart}" — if you drift there, write it down and return to this task.`
+    : 'Watch for scope creep — if something adjacent catches your eye, write it down and come back to this task.';
 
-HENRY'S TASK:
-Task: ${task}
-Done looks like: ${done}
-Three things it needs to accomplish: ${three}
-What is NOT part of this task: ${notPart}
-Role: ${role}
-Deadline: ${deadline}
-Consequence if not done: ${consequence}
-Time estimate: ${timeEst}
-Involves writing: ${writing}
-Blocker: ${blocker}
-First physical action: ${first}
+  const insight = first
+    ? `Start here: ${first.charAt(0).toLowerCase() + first.slice(1).replace(/\.$/,'')}.`
+    : 'Define done before you begin, then work backwards.';
 
-Respond ONLY with a valid JSON object, no markdown, no backticks:
-{
-  "quadrant": "Q1" or "Q2" or "Q3" or "Q4",
-  "quadrant_reason": "One sentence why",
-  "principle": "Name of most relevant principle",
-  "principle_connection": "One sentence connecting task to that principle",
-  "approach": "2-3 sentences of specific practical advice for this task given Henry's patterns",
-  "watch_out": "One specific thing Henry should watch out for on this task",
-  "insight": "One short memorable sentence under 18 words for the task card"
-}`;
+  const result = {
+    quadrant,
+    quadrant_reason: isUrgent ? 'This has real urgency based on your consequence answer.' : 'No immediate deadline — this is a deliberate priority.',
+    principle,
+    principle_connection: `Your ${principle} principle is at stake here — give this task the focus and follow-through it deserves.`,
+    approach: `Before starting, confirm what done looks like: "${done || 'define this first'}".${writingReminder} Set a fixed time window and stop when it's up.`,
+    watch_out: watchOut,
+    insight
+  };
 
-  try {
-    const res = await fetch('https://api.anthropic.com/v1/messages', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        model: 'claude-sonnet-4-6',
-        max_tokens: 1000,
-        messages: [{ role: 'user', content: prompt }]
-      })
-    });
-    const data = await res.json();
-    const text = data.content.map(i => i.text || '').join('');
-    const clean = text.replace(/```json|```/g, '').trim();
-    const result = JSON.parse(clean);
-    currentAiResult = { ...result, task, role, deadline, time_est: timeEst, writing };
-    renderAiResponse(result, writing);
-  } catch(e) {
-    document.getElementById('aiResponseArea').innerHTML = `
-      <div class="ai-card">
-        <div class="ai-card-body"><p style="color:var(--q1);font-size:13px;">Something went wrong. Try again.</p></div>
-      </div>`;
-  }
+  currentAiResult = { ...result, task, role, deadline, time_est: timeEst, writing };
+  renderAiResponse(result, writing);
 
   btn.disabled = false;
   btn.textContent = 'Analyze with my principles ✦';
