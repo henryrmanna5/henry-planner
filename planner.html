@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Henry · First Things First</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #1C2B3A;
+  --navy-mid: #2E4A6A;
+  --gold: #C8973C;
+  --gold-light: #E8B84B;
+  --cream: #FDF9F4;
+  --cream-mid: #F2EDE4;
+  --white: #FFFFFF;
+  --text: #1C2530;
+  --mid: #6B6256;
+  --light: #A89F94;
+  --rule: #E4DDD2;
+  --q1: #B03838;
+  --q2: #1E6080;
+  --q3: #B87030;
+  --q4: #2E7048;
+  --radius: 20px;
+  --shadow: 0 8px 32px rgba(28,43,58,0.12);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── HEADER ── */
+header {
+  background: var(--navy);
+  padding: 48px 24px 32px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+header::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold));
+}
+
+.header-eyebrow {
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+header h1 {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(32px, 7vw, 54px);
+  font-weight: 900;
+  color: var(--white);
+  line-height: 1.1;
+  margin-bottom: 8px;
+}
+
+header h1 em {
+  color: var(--gold);
+  font-style: italic;
+}
+
+.header-sub {
+  font-size: 13px;
+  color: rgba(255,255,255,0.45);
+  font-weight: 300;
+  letter-spacing: 0.3px;
+}
+
+/* ── NAV ── */
+.nav {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding: 20px 24px;
+  background: var(--navy);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  flex-wrap: wrap;
+}
+
+.nav-btn {
+  padding: 9px 20px;
+  border-radius: 100px;
+  border: 1.5px solid rgba(255,255,255,0.15);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: transparent;
+  color: rgba(255,255,255,0.5);
+}
+
+.nav-btn.active {
+  background: var(--gold);
+  color: var(--navy);
+  border-color: var(--gold);
+}
+
+.nav-btn:hover:not(.active) {
+  color: rgba(255,255,255,0.9);
+  border-color: rgba(255,255,255,0.4);
+}
+
+/* ── VIEWS ── */
+.main { max-width: 680px; margin: 0 auto; padding: 24px 20px 80px; }
+.view { display: none; }
+.view.active { display: block; }
+
+/* ── SECTION LABEL ── */
+.section-label {
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--light);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.section-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--rule);
+}
+
+/* ── TASK CARDS ── */
+.quadrant-group { margin-bottom: 28px; }
+
+.q-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.q-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.q-name {
+  font-family: 'Fraunces', serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.q-sub {
+  font-size: 10px;
+  color: var(--light);
+  font-style: italic;
+  margin-left: 2px;
+}
+
+.task-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  margin-bottom: 12px;
+  transition: transform 0.2s;
+}
+
+.task-card:hover { transform: translateY(-2px); }
+.task-card.done { opacity: 0.45; }
+
+.task-card-bar { height: 5px; }
+.q1-bar { background: var(--q1); }
+.q2-bar { background: var(--q2); }
+.q3-bar { background: var(--q3); }
+.q4-bar { background: var(--q4); }
+
+.task-card-body { padding: 16px 18px; }
+
+.task-name {
+  font-family: 'Fraunces', serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 6px;
+  line-height: 1.35;
+}
+
+.task-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.meta-chip {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  padding: 3px 10px;
+  border-radius: 100px;
+  background: var(--cream-mid);
+  color: var(--mid);
+}
+
+.meta-chip.start { background: #FFF8EC; color: var(--gold); }
+
+.task-insight {
+  font-size: 12px;
+  color: var(--mid);
+  font-style: italic;
+  line-height: 1.6;
+  border-top: 1px solid var(--rule);
+  padding-top: 10px;
+  margin-top: 4px;
+}
+
+.task-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.btn-done {
+  padding: 6px 14px;
+  border-radius: 100px;
+  border: none;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: var(--q4);
+  color: white;
+}
+
+.btn-remove {
+  padding: 6px 14px;
+  border-radius: 100px;
+  border: 1.5px solid var(--rule);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: transparent;
+  color: var(--light);
+}
+
+.btn-done:hover { filter: brightness(1.1); }
+.btn-remove:hover { border-color: var(--q1); color: var(--q1); }
+
+/* ── FILTER BAR ── */
+.filter-bar {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.filter-chip {
+  padding: 6px 14px;
+  border-radius: 100px;
+  border: 1.5px solid var(--rule);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  background: var(--white);
+  color: var(--mid);
+  transition: all 0.2s;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.filter-chip.active {
+  background: var(--navy);
+  color: var(--white);
+  border-color: var(--navy);
+}
+
+/* ── ADD FORM ── */
+.add-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  margin-bottom: 16px;
+}
+
+.add-card-header {
+  background: var(--navy);
+  padding: 20px 22px;
+  border-bottom: 3px solid var(--gold);
+}
+
+.add-card-header h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 2px;
+}
+
+.add-card-header p {
+  font-size: 12px;
+  color: rgba(255,255,255,0.45);
+}
+
+.add-card-body { padding: 22px; }
+
+.fgroup { margin-bottom: 18px; }
+
+.fgroup label {
+  display: block;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--mid);
+  margin-bottom: 7px;
+}
+
+.fgroup .hint {
+  font-size: 11px;
+  color: var(--light);
+  font-style: italic;
+  margin-bottom: 7px;
+  line-height: 1.5;
+}
+
+.fgroup input,
+.fgroup textarea,
+.fgroup select {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1.5px solid var(--rule);
+  border-radius: 12px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  color: var(--text);
+  background: var(--cream);
+  outline: none;
+  transition: border-color 0.2s;
+  resize: vertical;
+}
+
+.fgroup input:focus,
+.fgroup textarea:focus,
+.fgroup select:focus {
+  border-color: var(--gold);
+  background: var(--white);
+}
+
+.fgroup textarea { min-height: 72px; }
+
+.form-divider {
+  height: 1px;
+  background: var(--rule);
+  margin: 22px 0;
+}
+
+.mindset-box {
+  background: var(--cream-mid);
+  border-radius: 14px;
+  padding: 16px 18px;
+  margin-bottom: 20px;
+  border-left: 3px solid var(--navy-mid);
+}
+
+.mindset-box .mindset-label {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--navy-mid);
+  margin-bottom: 10px;
+}
+
+.mindset-box ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mindset-box ul li {
+  font-size: 12px;
+  color: var(--text);
+  line-height: 1.5;
+  padding-left: 14px;
+  position: relative;
+}
+
+.mindset-box ul li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--gold);
+  font-size: 11px;
+}
+
+.btn-analyze {
+  width: 100%;
+  padding: 16px;
+  background: var(--navy);
+  color: var(--white);
+  border: none;
+  border-radius: 14px;
+  font-family: 'Fraunces', serif;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  letter-spacing: 0.3px;
+}
+
+.btn-analyze:hover { background: var(--navy-mid); transform: translateY(-1px); }
+.btn-analyze:disabled { background: var(--light); cursor: not-allowed; transform: none; }
+
+/* ── AI RESPONSE ── */
+.ai-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  margin-top: 16px;
+  animation: slideUp 0.4s cubic-bezier(.34,1.56,.64,1);
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.ai-card-header {
+  background: var(--navy);
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 3px solid var(--gold);
+}
+
+.ai-pulse {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--gold);
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.ai-card-header span {
+  font-size: 12px;
+  color: rgba(255,255,255,0.7);
+  letter-spacing: 0.5px;
+}
+
+.ai-card-body { padding: 20px 22px; }
+
+.q-badge-big {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 100px;
+  color: white;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+.role-badge-big {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 100px;
+  background: var(--cream-mid);
+  color: var(--mid);
+  font-size: 11px;
+  font-weight: 600;
+  margin-bottom: 14px;
+  margin-left: 6px;
+}
+
+.ai-section-title {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--navy);
+  margin-bottom: 6px;
+  margin-top: 14px;
+}
+
+.ai-text {
+  font-size: 13px;
+  color: var(--text);
+  line-height: 1.7;
+}
+
+.writing-alert {
+  background: #FFF8EC;
+  border-left: 3px solid var(--gold);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin: 12px 0;
+  font-size: 12px;
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.watchout-box {
+  background: #FFF0F0;
+  border-left: 3px solid var(--q1);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin: 12px 0;
+  font-size: 12px;
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.commit-box {
+  background: var(--cream-mid);
+  border-radius: 14px;
+  padding: 16px 18px;
+  margin-top: 18px;
+  border: 1.5px solid var(--gold);
+}
+
+.commit-label {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+
+.commit-sub {
+  font-size: 11px;
+  color: var(--mid);
+  font-style: italic;
+  margin-bottom: 10px;
+  line-height: 1.5;
+}
+
+.commit-input {
+  width: 100%;
+  padding: 10px 13px;
+  border: 1.5px solid var(--rule);
+  border-radius: 10px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  background: var(--white);
+  outline: none;
+  margin-bottom: 10px;
+  transition: border-color 0.2s;
+}
+
+.commit-input:focus { border-color: var(--gold); }
+
+.btn-save {
+  width: 100%;
+  padding: 13px;
+  background: var(--gold);
+  color: var(--white);
+  border: none;
+  border-radius: 12px;
+  font-family: 'Fraunces', serif;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-save:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+/* ── PRINCIPLES ── */
+.principle-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  margin-bottom: 14px;
+  transition: transform 0.2s;
+}
+
+.principle-card:hover { transform: translateY(-2px); }
+
+.principle-card-top {
+  background: var(--navy);
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.principle-num {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.principle-name {
+  font-family: 'Fraunces', serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--white);
+}
+
+.principle-body {
+  padding: 16px 18px;
+}
+
+.principle-text {
+  font-size: 13px;
+  color: var(--mid);
+  line-height: 1.75;
+  font-style: italic;
+}
+
+/* ── EMPTY STATE ── */
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.empty-state .ee { font-size: 44px; margin-bottom: 14px; }
+
+.empty-state h3 {
+  font-family: 'Fraunces', serif;
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: var(--navy);
+}
+
+.empty-state p {
+  font-size: 13px;
+  color: var(--light);
+  line-height: 1.6;
+}
+
+/* ── TOAST ── */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--navy);
+  color: var(--white);
+  padding: 11px 22px;
+  border-radius: 100px;
+  font-size: 13px;
+  font-weight: 500;
+  border: 1.5px solid var(--gold);
+  opacity: 0;
+  transition: all 0.3s;
+  z-index: 999;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ── LOADING ── */
+.loading-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 0;
+  color: var(--light);
+  font-size: 13px;
+  font-style: italic;
+}
+
+.spinner {
+  width: 16px; height: 16px;
+  border: 2px solid var(--rule);
+  border-top-color: var(--gold);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 480px) {
+  header { padding: 36px 20px 24px; }
+  .nav { padding: 14px 16px; gap: 6px; }
+  .nav-btn { padding: 7px 14px; font-size: 12px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-eyebrow">Covey · Habit 3</div>
+  <h1>First Things <em>First</em></h1>
+  <p class="header-sub">Your principles in action — every day</p>
+</header>
+
+<nav class="nav">
+  <button class="nav-btn active" onclick="showView('tasks', this)">📋 Tasks</button>
+  <button class="nav-btn" onclick="showView('add', this)">＋ Add</button>
+  <button class="nav-btn" onclick="showView('principles', this)">✦ Principles</button>
+</nav>
+
+<div class="main">
+
+  <!-- TASKS -->
+  <div class="view active" id="view-tasks">
+    <div class="filter-bar" id="filterBar">
+      <button class="filter-chip active" onclick="setFilter('all', this)">All Active</button>
+      <button class="filter-chip" onclick="setFilter('Q1', this)" style="border-color:#B03838;color:#B03838">Q1 · Fire</button>
+      <button class="filter-chip" onclick="setFilter('Q2', this)" style="border-color:#1E6080;color:#1E6080">Q2 · Growth</button>
+      <button class="filter-chip" onclick="setFilter('Q3', this)" style="border-color:#B87030;color:#B87030">Q3 · Noise</button>
+      <button class="filter-chip" onclick="setFilter('Q4', this)" style="border-color:#2E7048;color:#2E7048">Q4 · Drop</button>
+      <button class="filter-chip" onclick="setFilter('done', this)">✓ Done</button>
+    </div>
+    <div id="taskList"><div class="loading-row"><div class="spinner"></div> Loading your tasks...</div></div>
+  </div>
+
+  <!-- ADD -->
+  <div class="view" id="view-add">
+    <div class="add-card">
+      <div class="add-card-header">
+        <h2>Add a task</h2>
+        <p>Answer these questions — Claude will do the rest</p>
+      </div>
+      <div class="add-card-body">
+
+        <div class="fgroup">
+          <label>What is the task?</label>
+          <input type="text" id="q_task" placeholder="Name it clearly and specifically">
+        </div>
+
+        <div class="fgroup">
+          <label>What does done look like?</label>
+          <div class="hint">Not what you'll do — what the finished output is.</div>
+          <textarea id="q_done" placeholder="e.g. A completed rent roll tab with all inputs validated and linked to the returns model"></textarea>
+        </div>
+
+        <div class="fgroup">
+          <label>Three things this task needs to accomplish</label>
+          <div class="hint">Separate thinking from doing before you start.</div>
+          <textarea id="q_three" placeholder="1.&#10;2.&#10;3."></textarea>
+        </div>
+
+        <div class="fgroup">
+          <label>What is explicitly NOT part of this task?</label>
+          <div class="hint">Draw the boundary now to prevent scope creep.</div>
+          <input type="text" id="q_not" placeholder="e.g. Not the debt schedule — that comes after">
+        </div>
+
+        <div class="form-divider"></div>
+
+        <div class="fgroup">
+          <label>Which role does this belong to?</label>
+          <select id="q_role">
+            <option value="">Select a role</option>
+            <option>CRE Finance · StanChart</option>
+            <option>Partner · Heidi</option>
+            <option>Son & Brother</option>
+            <option>Musician</option>
+            <option>Health & Wellbeing</option>
+            <option>Personal Development</option>
+            <option>Friends & Social</option>
+            <option>Community & Civic</option>
+          </select>
+        </div>
+
+        <div class="fgroup">
+          <label>When does this need to be done by?</label>
+          <input type="text" id="q_deadline" placeholder="e.g. EOD Wednesday, or this week">
+        </div>
+
+        <div class="fgroup">
+          <label>What happens if this doesn't get done this week?</label>
+          <div class="hint">Helps determine true urgency vs. perceived urgency.</div>
+          <input type="text" id="q_consequence" placeholder="e.g. Model goes to boss without stress-tested returns">
+        </div>
+
+        <div class="fgroup">
+          <label>How long do you think this will take?</label>
+          <input type="text" id="q_time" placeholder="e.g. 2 hours, half a day">
+        </div>
+
+        <div class="fgroup">
+          <label>Does this involve writing?</label>
+          <select id="q_writing">
+            <option value="no">No</option>
+            <option value="yes">Yes — email, summary, BCA, or similar</option>
+          </select>
+        </div>
+
+        <div class="fgroup">
+          <label>What is blocking you from starting right now?</label>
+          <input type="text" id="q_blocker" placeholder="e.g. Waiting on rent roll, or nothing">
+        </div>
+
+        <div class="fgroup">
+          <label>What is the very first physical action you need to take?</label>
+          <div class="hint">One specific action — not a plan.</div>
+          <input type="text" id="q_first" placeholder="e.g. Open the model and navigate to the rent roll tab">
+        </div>
+
+        <div class="mindset-box">
+          <div class="mindset-label">Before you submit</div>
+          <ul>
+            <li>Have you defined your destination before taking a single step?</li>
+            <li>Are you sending this before it's truly ready — or stepping away to review first?</li>
+            <li>If writing: outline three points before you type a single sentence.</li>
+            <li>Is there someone you should loop in before acting independently?</li>
+          </ul>
+        </div>
+
+        <button class="btn-analyze" id="analyzeBtn" onclick="analyzeTask()">
+          Analyze with my principles ✦
+        </button>
+      </div>
+    </div>
+
+    <div id="aiResponseArea"></div>
+  </div>
+
+  <!-- PRINCIPLES -->
+  <div class="view" id="view-principles">
+    <div class="section-label">Your six principles · Read daily</div>
+    <div id="principlesList"></div>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ── SUPABASE ──────────────────────────────────────────────────────────────────
+const SUPABASE_URL = 'https://ppoqmnnmosfijrridjrp.supabase.co';
+const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBwb3Ftbm5tb3NmampycmlkanJwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODM5ODY3MjIsImV4cCI6MjA5OTU2MjcyMn0.FVwOh2CtJP55Tq80vGV3zLs2f6iMZMsD0Jv1GqAZkD4';
+
+const sb = {
+  async getTasks() {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/planner_tasks?order=created_at.desc`, {
+      headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` }
+    });
+    if (!res.ok) {
+      const err = await res.text();
+      throw new Error(`${res.status}: ${err}`);
+    }
+    return res.json();
+  },
+  async addTask(task) {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/planner_tasks`, {
+      method: 'POST',
+      headers: {
+        apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}`,
+        'Content-Type': 'application/json', Prefer: 'return=representation'
+      },
+      body: JSON.stringify(task)
+    });
+    return res.json();
+  },
+  async updateTask(id, updates) {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/planner_tasks?id=eq.${id}`, {
+      method: 'PATCH',
+      headers: {
+        apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}`,
+        'Content-Type': 'application/json', Prefer: 'return=representation'
+      },
+      body: JSON.stringify(updates)
+    });
+    return res.json();
+  },
+  async deleteTask(id) {
+    await fetch(`${SUPABASE_URL}/rest/v1/planner_tasks?id=eq.${id}`, {
+      method: 'DELETE',
+      headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` }
+    });
+  }
+};
+
+// ── PRINCIPLES ────────────────────────────────────────────────────────────────
+const PRINCIPLES = [
+  {
+    number: 'Principle 1',
+    name: 'Inner Equilibrium',
+    text: 'I face challenges with excitement and ambition, a positive outlook even when I fail, unwavering self belief matched with humility, and resilience. I take full ownership of my life, my choices, and my outcomes — and I reserve my seriousness for when it is truly needed.'
+  },
+  {
+    number: 'Principle 2',
+    name: 'Significance & Growth',
+    text: 'Anything I decide to do, I will do to the best of my ability, with integrity, thoughtfulness, and a sense of responsibility. I will define my destination clearly before I take a single step, organizing my time and actions around that goal and communicating proactively to stay on course rather than drift. I will see each priority through to completion, not for recognition alone, but in service of something larger than myself.'
+  },
+  {
+    number: 'Principle 3',
+    name: 'Relationships & Character',
+    text: 'I will seek first to understand others before seeking to be understood. I will act with wisdom, fearlessness, and kindness towards myself and others, present myself in a caring manner, smile and laugh when appropriate, provide empathy, positivity, and level-headedness when needed, engage with others to earn experience, learn from those I admire, and take caution from those I do not. I am committed to communicating in a timely, proactive, and effective manner, which will help support productivity, transparency, and build trusting relationships over time. If I have a question, I will ask it, and I will over communicate as much as I can. I genuinely want those around me to succeed.'
+  },
+  {
+    number: 'Principle 4',
+    name: 'Beauty & Joy',
+    text: 'By using my self awareness, I will approach my daily actions, interactions, and decisions from a place of inner security, anchored to my own sense of integrity and strong desire for a balanced lifestyle, actively and consciously embracing opportunities for joy, laughter, beauty, and love. I will protect my physical, emotional, and spiritual renewal as the foundation that makes everything else sustainable.'
+  },
+  {
+    number: 'Principle 5',
+    name: 'Material & Financial',
+    text: 'Rather than devoting my life to the pursuit of money, my pursuit of money will be devoted to supporting my life, those I care for, and the causes I believe in.'
+  },
+  {
+    number: 'Principle 6',
+    name: 'Family & Community',
+    text: 'My most valuable resource is time. I choose to prioritize spending my time with family and friends in order to establish and nurture deep relationships through a broader sense of community. I will be a leader of positive influence by acting on a strong sense of integrity and honoring my commitments. I want to build something that outlasts me — in my family, my community, and the lives of those I touch.'
+  }
+];
+
+const Q_COLORS = { Q1: '#B03838', Q2: '#1E6080', Q3: '#B87030', Q4: '#2E7048' };
+const Q_LABELS = {
+  Q1: 'Urgent + Important',
+  Q2: 'Not Urgent + Important',
+  Q3: 'Urgent + Not Important',
+  Q4: 'Not Urgent + Not Important'
+};
+
+let currentFilter = 'all';
+let currentAiResult = null;
+
+// ── NAVIGATION ────────────────────────────────────────────────────────────────
+function showView(name, btn) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('view-' + name).classList.add('active');
+  if (btn) btn.classList.add('active');
+  if (name === 'tasks') renderTasks();
+  if (name === 'principles') renderPrinciples();
+}
+
+// ── TASKS ─────────────────────────────────────────────────────────────────────
+function setFilter(f, btn) {
+  currentFilter = f;
+  document.querySelectorAll('.filter-chip').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderTasks();
+}
+
+async function renderTasks() {
+  const el = document.getElementById('taskList');
+  el.innerHTML = '<div class="loading-row"><div class="spinner"></div> Loading...</div>';
+  try {
+    const tasks = await sb.getTasks();
+    let filtered = tasks;
+    if (currentFilter === 'done') {
+      filtered = tasks.filter(t => t.done);
+    } else if (currentFilter === 'all') {
+      filtered = tasks.filter(t => !t.done);
+    } else {
+      filtered = tasks.filter(t => t.quadrant === currentFilter && !t.done);
+    }
+
+    if (filtered.length === 0) {
+      el.innerHTML = `
+        <div class="empty-state">
+          <div class="ee">${currentFilter === 'done' ? '🏆' : '✦'}</div>
+          <h3>${currentFilter === 'done' ? 'Nothing done yet' : 'No tasks here'}</h3>
+          <p>${currentFilter === 'done' ? 'Complete a task and it will appear here.' : 'Add a task and let your principles guide it.'}</p>
+        </div>`;
+      return;
+    }
+
+    if (currentFilter === 'all') {
+      const groups = { Q1: [], Q2: [], Q3: [], Q4: [] };
+      filtered.forEach(t => { if (groups[t.quadrant]) groups[t.quadrant].push(t); });
+      el.innerHTML = ['Q1','Q2','Q3','Q4'].map(q => {
+        if (!groups[q].length) return '';
+        return `
+          <div class="quadrant-group">
+            <div class="q-label">
+              <div class="q-dot" style="background:${Q_COLORS[q]}"></div>
+              <span class="q-name">${q}</span>
+              <span class="q-sub">· ${Q_LABELS[q]}</span>
+            </div>
+            ${groups[q].map(t => taskCard(t)).join('')}
+          </div>`;
+      }).join('');
+    } else {
+      el.innerHTML = filtered.map(t => taskCard(t)).join('');
+    }
+  } catch(e) {
+    el.innerHTML = `<div class="empty-state"><div class="ee">⚠️</div><h3>Could not load tasks</h3><p style="font-family:monospace;font-size:11px;color:#B03838;margin-top:8px;">${e.message}</p></div>`;
+  }
+}
+
+function taskCard(t) {
+  const q = t.quadrant || 'Q2';
+  return `
+    <div class="task-card ${t.done ? 'done' : ''}" id="tc-${t.id}">
+      <div class="task-card-bar ${q.toLowerCase()}-bar"></div>
+      <div class="task-card-body">
+        <div class="task-name">${t.task}</div>
+        <div class="task-meta">
+          ${t.role ? `<span class="meta-chip">${t.role}</span>` : ''}
+          ${t.deadline ? `<span class="meta-chip">Due: ${t.deadline}</span>` : ''}
+          ${t.time_est ? `<span class="meta-chip">~${t.time_est}</span>` : ''}
+          ${t.start_time ? `<span class="meta-chip start">Start: ${t.start_time}</span>` : ''}
+        </div>
+        ${t.insight ? `<div class="task-insight">${t.insight}</div>` : ''}
+        <div class="task-actions">
+          ${!t.done ? `<button class="btn-done" onclick="markDone('${t.id}')">Mark done</button>` : ''}
+          <button class="btn-remove" onclick="removeTask('${t.id}')">Remove</button>
+        </div>
+      </div>
+    </div>`;
+}
+
+async function markDone(id) {
+  await sb.updateTask(id, { done: true });
+  renderTasks();
+  showToast('Done. Well done.');
+}
+
+async function removeTask(id) {
+  await sb.deleteTask(id);
+  renderTasks();
+  showToast('Task removed.');
+}
+
+// ── AI ANALYSIS ───────────────────────────────────────────────────────────────
+async function analyzeTask() {
+  const task = document.getElementById('q_task').value.trim();
+  const role = document.getElementById('q_role').value;
+  if (!task || !role) { showToast('Add a task and role first.'); return; }
+
+  const done = document.getElementById('q_done').value.trim();
+  const three = document.getElementById('q_three').value.trim();
+  const notPart = document.getElementById('q_not').value.trim();
+  const deadline = document.getElementById('q_deadline').value.trim();
+  const consequence = document.getElementById('q_consequence').value.trim();
+  const timeEst = document.getElementById('q_time').value.trim();
+  const writing = document.getElementById('q_writing').value;
+  const blocker = document.getElementById('q_blocker').value.trim();
+  const first = document.getElementById('q_first').value.trim();
+
+  const btn = document.getElementById('analyzeBtn');
+  btn.disabled = true;
+  btn.textContent = 'Thinking...';
+
+  document.getElementById('aiResponseArea').innerHTML = `
+    <div class="ai-card">
+      <div class="ai-card-header"><div class="ai-pulse"></div><span>Reading your principles...</span></div>
+      <div class="ai-card-body"><div class="loading-row"><div class="spinner"></div> Analyzing against your six principles and the Covey framework...</div></div>
+    </div>`;
+
+  const principlesText = PRINCIPLES.map(p => `${p.name}: ${p.text}`).join('\n\n');
+
+  const prompt = `You are a personal advisor to Henry, a CRE Finance Associate at Standard Chartered Bank in New York, actively working through Covey's 7 Habits of Highly Effective People. He has six personal principles. Help him triage and approach a task.
+
+HENRY'S SIX PRINCIPLES:
+${principlesText}
+
+COVEY'S TIME MANAGEMENT MATRIX:
+Q1: Urgent + Important (crises, deadlines — act now)
+Q2: Not Urgent + Important (planning, growth — schedule deliberately)
+Q3: Urgent + Not Important (others' requests — minimize)
+Q4: Not Urgent + Not Important (busywork — eliminate)
+
+HENRY'S KNOWN PATTERNS TO ADDRESS:
+- Scope creep: starts a task and follows adjacent things mid-task
+- Sends work before reviewing due to fear of being slow
+- Writing is slow because he thinks and edits simultaneously — needs to outline first, draft without stopping, then review
+- Fear of looking unqualified leads to grinding alone instead of asking questions
+- Needs to overcommunicate proactively, not wait until problems develop
+- Should define the destination (what done looks like) before starting any task
+- Tendency to second-guess and be indecisive — needs time limits on decisions
+
+HENRY'S TASK:
+Task: ${task}
+Done looks like: ${done}
+Three things it needs to accomplish: ${three}
+What is NOT part of this task: ${notPart}
+Role: ${role}
+Deadline: ${deadline}
+Consequence if not done: ${consequence}
+Time estimate: ${timeEst}
+Involves writing: ${writing}
+Blocker: ${blocker}
+First physical action: ${first}
+
+Respond ONLY with a valid JSON object, no markdown, no backticks:
+{
+  "quadrant": "Q1" or "Q2" or "Q3" or "Q4",
+  "quadrant_reason": "One sentence why",
+  "principle": "Name of most relevant principle",
+  "principle_connection": "One sentence connecting task to that principle",
+  "approach": "2-3 sentences of specific practical advice for this task given Henry's patterns",
+  "watch_out": "One specific thing Henry should watch out for on this task",
+  "insight": "One short memorable sentence under 18 words for the task card"
+}`;
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-6',
+        max_tokens: 1000,
+        messages: [{ role: 'user', content: prompt }]
+      })
+    });
+    const data = await res.json();
+    const text = data.content.map(i => i.text || '').join('');
+    const clean = text.replace(/```json|```/g, '').trim();
+    const result = JSON.parse(clean);
+    currentAiResult = { ...result, task, role, deadline, time_est: timeEst, writing };
+    renderAiResponse(result, writing);
+  } catch(e) {
+    document.getElementById('aiResponseArea').innerHTML = `
+      <div class="ai-card">
+        <div class="ai-card-body"><p style="color:var(--q1);font-size:13px;">Something went wrong. Try again.</p></div>
+      </div>`;
+  }
+
+  btn.disabled = false;
+  btn.textContent = 'Analyze with my principles ✦';
+}
+
+function renderAiResponse(r, writing) {
+  const qColor = Q_COLORS[r.quadrant] || '#888';
+  const writingNote = writing === 'yes' ? `
+    <div class="writing-alert">
+      <strong style="color:var(--gold)">Writing task:</strong> Outline three points before you type a single sentence. Write the whole draft without stopping — no editing as you go. Then step away for at least 10 minutes before you review. Never send without the review step.
+    </div>` : '';
+
+  document.getElementById('aiResponseArea').innerHTML = `
+    <div class="ai-card">
+      <div class="ai-card-header">
+        <div class="ai-pulse" style="animation:none;background:#6BCB77"></div>
+        <span>Analysis complete</span>
+      </div>
+      <div class="ai-card-body">
+        <div>
+          <span class="q-badge-big" style="background:${qColor}">${r.quadrant} · ${Q_LABELS[r.quadrant]}</span>
+          <span class="role-badge-big">${currentAiResult.role}</span>
+        </div>
+        <p style="font-size:12px;color:var(--light);font-style:italic;margin-bottom:14px;">${r.quadrant_reason}</p>
+
+        <div class="ai-section-title">Principle connection</div>
+        <p class="ai-text"><strong style="color:var(--navy)">${r.principle}</strong> — ${r.principle_connection}</p>
+
+        ${writingNote}
+
+        <div class="ai-section-title">How to approach this</div>
+        <p class="ai-text">${r.approach}</p>
+
+        <div class="watchout-box"><strong style="color:var(--q1)">Watch out:</strong> ${r.watch_out}</div>
+
+        <div class="commit-box">
+          <div class="commit-label">Commit to a start time</div>
+          <p class="commit-sub">Not when it's due — when you're sitting down to begin.</p>
+          <input class="commit-input" type="text" id="startTimeInput" placeholder="e.g. Monday 9am, or right now">
+          <button class="btn-save" onclick="saveTask()">Save to my tasks ✦</button>
+        </div>
+      </div>
+    </div>`;
+}
+
+async function saveTask() {
+  if (!currentAiResult) return;
+  const startTime = document.getElementById('startTimeInput').value.trim();
+  const newTask = {
+    id: Date.now().toString(),
+    task: currentAiResult.task,
+    role: currentAiResult.role,
+    deadline: currentAiResult.deadline,
+    time_est: currentAiResult.time_est,
+    quadrant: currentAiResult.quadrant,
+    insight: currentAiResult.insight,
+    start_time: startTime,
+    done: false
+  };
+
+  try {
+    await sb.addTask(newTask);
+    ['q_task','q_done','q_three','q_not','q_deadline','q_consequence','q_time','q_blocker','q_first'].forEach(id => {
+      document.getElementById(id).value = '';
+    });
+    document.getElementById('q_role').value = '';
+    document.getElementById('q_writing').value = 'no';
+    document.getElementById('aiResponseArea').innerHTML = '';
+    currentAiResult = null;
+    showToast('Task saved.');
+    showView('tasks', document.querySelector('.nav-btn'));
+    document.querySelectorAll('.nav-btn')[0].classList.add('active');
+    document.querySelectorAll('.nav-btn')[1].classList.remove('active');
+  } catch(e) {
+    showToast('Could not save. Check your connection.');
+  }
+}
+
+// ── PRINCIPLES ────────────────────────────────────────────────────────────────
+function renderPrinciples() {
+  document.getElementById('principlesList').innerHTML = PRINCIPLES.map(p => `
+    <div class="principle-card">
+      <div class="principle-card-top">
+        <span class="principle-num">${p.number}</span>
+        <span class="principle-name">${p.name}</span>
+      </div>
+      <div class="principle-body">
+        <p class="principle-text">${p.text}</p>
+      </div>
+    </div>`).join('');
+}
+
+// ── UTILS ─────────────────────────────────────────────────────────────────────
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// ── INIT ──────────────────────────────────────────────────────────────────────
+renderTasks();
+</script>
+</body>
+</html>
